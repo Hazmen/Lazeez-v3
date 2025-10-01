@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cart</title>
+
+    <style>
+        :root{
+            --index: calc(1vw + 1vh);
+        }
+        body{
+            background-image: url('/img/wood_shutterstock_440586838.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .order-container{
+            text-align: left;
+            background-color: rgba(87, 87, 87, 0.114);
+            color: rgb(255, 255, 255);
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 12px 10px 8px rgba(15, 15, 15, 0.905);
+            backdrop-filter: blur(10px);
+            font-family: Arial;
+            width: 80%;
+            height: auto;
+            padding-bottom: 3em;
+            /* text-shadow: 12px 10px 10px #000000; */
+        }
+
+        .logo{
+            width: calc(var(--index) * 7);
+            height: auto;
+            display: block;
+            border-radius: 30%;
+            margin: 0 auto 20px auto;
+            box-shadow: 12px 10px 10px #171717;
+            border: 2px solid rgb(3, 3, 3);
+        }
+
+        input{
+            border-radius: 30px;
+            padding: 10px;
+        }
+
+        .ordering {
+            background: rgb(106, 255, 0);
+            border: 2px solid rgb(16, 137, 0);
+        }
+        
+        
+        fieldset{
+            border-radius: 10px;
+            border: white dashed;
+            font-size: calc(var(--index)*2)
+        }
+
+
+        #order-way{
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            color: white;
+            background-color: #1F1F1F;
+            font-family: Arial;
+            font-size: calc(var(--index)*2);
+            width: calc(var(--index)*20);
+            height: calc(var(--index)*5);
+            border-radius: 10px;
+            padding-left: 10px;
+        }
+
+        #order-way { 
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e"); 
+            background-repeat: no-repeat; 
+            background-position: right 10px center; 
+            background-size: 12px; 
+            padding-right: 30px; /* Чтобы стрелка не налезала на текст */ 
+        }
+
+        .line{
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ffffff 20%, #ffffff 80%, transparent);
+            margin: 10px;
+        }
+
+        .order-way{
+            transition: 0.9s;
+        }
+
+        .order-way:focus {
+            outline: none;
+            border-color: transparent;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+            transition: 0.2;
+        }
+
+        .back-button {
+            display: flex;
+            border: 2px solid rgb(255, 255, 255);
+            background-color: transparent;
+            width: calc(var(--index)*4);
+            height: calc(var(--index)*4);
+            border-radius: 50%;
+            color: white;
+            font-size: calc(var(--index)*3.5);
+            text-align: center; 
+            padding: 5px;
+            align-items: center;
+            justify-content: center;
+            line-height: calc(var(--index)*4);
+            box-shadow: 12px 10px 5px rgba(6, 6, 6, 0.766);
+        }
+
+        .header-content{
+            display: flex;
+            align-items: center;       /* выравнивание по вертикали */
+            justify-content: center;   /* центрирует лого по горизонтали */
+            position: relative;
+            width: 100%;
+            margin-bottom: 20px;
+            text-shadow: 12px 10px 10px #000000;
+        }
+
+        .header-content .back-button {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-55%); /* центрируем по вертикали относительно строки */
+        }
+
+        a{text-decoration: none;}
+
+        .price-and-etc{
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* ← центрирует все дочерние элементы по горизонтали */
+            gap: 12px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .ordering{
+            background: rgb(106, 255, 0);
+            border: 2px solid rgb(16, 137, 0);
+            border-radius: 30px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            color: #000;
+            font-size: calc(var(--index) * 1.8);
+            padding: 10px 24px; /* фиксированный отступ, а не % от высоты */
+            cursor: pointer;
+            justify-self: center;
+            margin-top: 20px;
+        }
+
+        .price-and-etc h2,
+        .price-and-etc h3 {
+            margin: 0;
+            text-align: center;
+            align-items: center;
+        }
+
+        .price-and-etc h2{
+            font-size: calc(var(--index) * 2);
+        }
+
+        .price-and-etc h3{
+            font-size: calc(var(--index) * 1.5);
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* затемнение */
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #28292A;
+            padding: 30px;
+            border-radius: 15px; /* скруглённые углы */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: left;
+            max-width: 500px;
+            max-height: 80vh;
+            width: 90%;
+            padding: 50px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0;
+        }
+
+        .back{
+            border: 3px solid rgb(255, 255, 255);
+            background-color: transparent;
+            color: rgb(255, 255, 255);
+            padding: 5px 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            font-size:large;
+            font-weight: 600;
+            text-shadow: 6px 5px 5px rgba(6, 6, 6, 0.978);
+        }
+
+        .cart-item{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 300px; /* минимальная ширина карточки */
+            width: fit-content; /* ширина зависит от содержимого */
+            padding: 10px;
+            border-radius: 30px;
+            background-color: white;
+            color: black;
+            height: 100px;
+            box-sizing: border-box;
+            scroll-snap-align: start;
+        }
+
+        .chosen-foods{
+            display: flex;
+            gap: 20px; /* расстояние между карточками */
+            padding: 10px;
+            width: 100%;
+            max-width: 90%;
+            max-height: 20vh;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x proximity;
+            box-sizing: border-box;
+            scrollbar-width: none;
+        }
+
+        .remove-from-cart{
+            border: 3px solid rgb(255, 255, 255);
+            background-color: red;
+            color: rgb(255, 255, 255);
+            padding: 5px 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            width: clamp(60px, 10vw, 60px);
+            height: clamp(60px, 10vw, 60px);
+            min-width: 60px;
+            font-size:2em;
+            font-weight: 200;
+        }
+
+        .cart-item-info{
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="order-container">
+        <div class="header-content">
+            <a href="javascript:history.back()">
+                <div class="back-button" style="text-shadow: none;">⬅</div>
+            </a>
+            <img src="/img/landing_logo_x2.jpeg" alt="logo" class="logo">
+        </div>
+
+        <div class="modal-overlay" id="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1>Способ доставки</h1>
+                    <button class="back" id="back" onclick="closeModal()">X</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="line"></div> -->
+
+        <h1>Ваша корзина</h1>
+        <div class="zakaz">
+            <h3>Выбранные блюда:</h3>
+            <div class="chosen-foods-menu">
+                <div class="nothing">
+                    <p>Наполняйте корзину едой! Воздух не так питателен как наша еда!</p>
+                </div>
+                <div class="chosen-foods">
+                    
+                </div>
+            </div>
+        </div>
+            
+        <div class="line"></div>
+
+        <div class="price-and-etc blackey">
+            <h2>Общая сумма:</h2>
+            <h3 id="total-price">- - - - - - МНого деняк - - - - - -</h3>
+            <button class="ordering" onclick="orderModal()">Оформление</button>
+        </div>
+
+    </div>
+
+    <script>
+        function orderModal(){
+            const modal = document.getElementById('modal');
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.style.display = 'none';
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        const cartContainer = document.querySelector('.chosen-foods'); // контейнер для карточек
+        cartContainer.innerHTML = ''; // очищаем перед отрисовкой
+
+        cart.forEach(item => {
+            const cartItem = document.createElement('div');
+            cartItem.classList.add('cart-item');
+            cartItem.dataset.id = item.id;
+
+            cartItem.innerHTML = `
+            <img src="${item.imgSrc}" alt="${item.name}">
+            <div class="cart-item-info">
+                <h3>${item.name}</h3>
+                <p>${item.price} ₽</p>
+            </div>
+            <button class="remove-from-cart">🗑</button>
+            `;
+
+            cartContainer.appendChild(cartItem);
+        });
+
+        // Обработчики для кнопок "Убрать" в корзине
+        document.querySelectorAll('.remove-from-cart').forEach(button => {
+            button.addEventListener('click', () => {
+            const item = button.closest('.cart-item');
+            const id = item.dataset.id;
+
+            toggleCart({ id }); // вызываем ту же функцию, что и на главной
+            item.remove(); // удаляем карточку из DOM
+            });
+        });
+        });
+
+    </script>
+</body>
+</html>
+

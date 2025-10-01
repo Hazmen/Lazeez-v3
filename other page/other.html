@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Other stuff</title>
+    <style>
+        :root{
+            --index: calc(1vw + 1vh);
+        }
+        body{
+            background-image: url('/img/wood_shutterstock_440586838.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            overflow-x: hidden;
+            color: rgb(0, 0, 0);
+            text-shadow: 12px 10px 10px #000000;
+        }
+
+        .white-page{
+            display: flex;
+            flex-direction: column;
+            gap: calc(var(--index) * 2);
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: rgb(237, 237, 237);
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 12px 10px 5px rgba(28, 28, 28, 0.766);
+            backdrop-filter: blur(10px);
+            font-family: Arial;
+            width: 80%;
+            height: auto;
+            padding-bottom: 3em;
+        }
+
+        a{
+            text-decoration: underline;
+            color: rgb(240, 240, 240);
+            font-size: calc(var(--index) * 2);
+            transition: 0.3s;
+        }
+
+        h1{
+            font-size: calc(var(--index) * 3);
+            text-shadow: 12px 10px 10px #000000a3;
+        }
+
+        button{
+            padding: 10px;
+            width: 45vw;
+            height: min-content;
+            font-size: calc(var(--index) * 2);
+            border-radius: 360px;
+            border: 2px solid white;
+            transition: 0.3s;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.249);
+            backdrop-filter: blur(10px);
+            color: white;
+        }
+
+        @media (min-width: 450px) {
+            button{
+                width: calc(var(--index)*12)
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="white-page">
+        <h1>Навигация</h1>
+        <a href="/index.html"><button>Главная</button></a>
+        <a href="about.html"><button>О нас</button></a>
+        <a href="order.html"><button>Корзина</button></a>
+        <a href="rates.html"><button>Отзывы</button></a>
+    </div>
+</body>
+</html>
